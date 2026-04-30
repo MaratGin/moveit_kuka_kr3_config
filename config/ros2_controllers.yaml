@@ -1,0 +1,89 @@
+/kuka/controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    kuka_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    kuka_gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+
+/kuka/joint_state_broadcaster:
+  ros__parameters:
+    use_local_topics: false
+
+
+/kuka/kuka_arm_controller:
+  ros__parameters:
+    joints:
+      - kuka_joint_a1
+      - kuka_joint_a2
+      - kuka_joint_a3
+      - kuka_joint_a4
+      - kuka_joint_a5
+      - kuka_joint_a6
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    allow_partial_joints_goal: false
+    open_loop_control: false
+
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.6
+
+      kuka_joint_a1:
+        trajectory: 0.1
+        goal: 0.05
+      kuka_joint_a2:
+        trajectory: 0.1
+        goal: 0.05
+      kuka_joint_a3:
+        trajectory: 0.1
+        goal: 0.05
+      kuka_joint_a4:
+        trajectory: 0.1
+        goal: 0.05
+      kuka_joint_a5:
+        trajectory: 0.1
+        goal: 0.05
+      kuka_joint_a6:
+        trajectory: 0.1
+        goal: 0.05
+
+
+/kuka/kuka_gripper_controller:
+  ros__parameters:
+    joints:
+      - kuka_egp64_finger_left_joint
+      - kuka_egp64_finger_right_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    allow_partial_joints_goal: false
+    open_loop_control: false
+
+    constraints:
+      stopped_velocity_tolerance: 0.001
+      goal_time: 0.6
+
+      kuka_egp64_finger_left_joint:
+        trajectory: 0.01
+        goal: 0.005
+      kuka_egp64_finger_right_joint:
+        trajectory: 0.01
+        goal: 0.005

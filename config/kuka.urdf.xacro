@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kuka">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import kuka urdf file -->
+    <xacro:include filename="$(find kuka_kr3_model)/urdf/kuka_kr3_gripper.urdf.xacro" />
+
+    <!-- Import control_xacro -->
+<!-- 
+
+    <xacro:kuka_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/> -->
+
+</robot>

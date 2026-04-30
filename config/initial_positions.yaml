@@ -1,0 +1,11 @@
+# Default initial positions for kuka's ros2_control fake system
+
+initial_positions:
+  kuka_egp64_finger_left_joint: 0
+  kuka_egp64_finger_right_joint: 0
+  kuka_joint_a1: 0
+  kuka_joint_a1: 0
+  kuka_joint_a3: 0
+  kuka_joint_a4: 0
+  kuka_joint_a5: 0
+  kuka_joint_a6: 0

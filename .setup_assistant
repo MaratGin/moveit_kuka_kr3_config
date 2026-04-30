@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: kuka_kr3_model
+    relative_path: urdf/kuka_kr3_gripper.urdf.xacro
+  srdf:
+    relative_path: config/kuka.srdf
+  package_settings:
+    author_name: Marat Giniyatov
+    author_email: maratmuzhik@gmail.com
+    generated_timestamp: 1777107310
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
